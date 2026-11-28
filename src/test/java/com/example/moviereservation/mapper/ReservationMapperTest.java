@@ -8,8 +8,10 @@ import com.example.moviereservation.entity.User;
 import com.example.moviereservation.enums.PaymentMethod;
 import com.example.moviereservation.enums.ReservationStatus;
 import com.example.moviereservation.support.TestData;
+import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,9 +19,11 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("ReservationMapper")
+@RequiredArgsConstructor
 class ReservationMapperTest {
 
-    private final ReservationMapper mapper = new ReservationMapper();
+    @InjectMocks
+    private final ReservationMapper mapper;
 
     @Test
     @DisplayName("toDto maps the reservation, user id and schedule id")

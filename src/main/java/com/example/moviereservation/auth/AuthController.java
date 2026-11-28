@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +33,7 @@ public class AuthController {
             @ApiResponse(responseCode = "201", description = "User registered; JWT returned"),
             @ApiResponse(responseCode = "400", description = "Invalid payload or email already registered")
     })
-    public ResponseEntity<AuthenticationResponse> register(@RequestBody RegisterRequest request){
+    public ResponseEntity<AuthenticationResponse> register(@Valid @RequestBody RegisterRequest request){
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(auth.register(request));
@@ -48,7 +49,7 @@ public class AuthController {
             @ApiResponse(responseCode = "401", description = "Invalid email or password"),
             @ApiResponse(responseCode = "400", description = "Invalid payload")
     })
-    public ResponseEntity<AuthenticationResponse> login(@RequestBody LoginRequest request){
+    public ResponseEntity<AuthenticationResponse> login(@Valid @RequestBody LoginRequest request){
         return ResponseEntity
                 .ok(auth.login(request));
     }
