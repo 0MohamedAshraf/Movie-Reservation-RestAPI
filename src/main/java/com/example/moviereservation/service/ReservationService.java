@@ -14,4 +14,6 @@ public interface ReservationService {
     void approveReservation(Integer reservationId);
 
     List<ReservationResponseDto> getByUserId(Integer userId);
+
+    void ExpireOldReservations();
 }

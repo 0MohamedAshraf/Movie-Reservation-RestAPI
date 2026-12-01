@@ -3,9 +3,12 @@ package com.example.moviereservation.repository;
 import com.example.moviereservation.entity.Reservation;
 import com.example.moviereservation.enums.ReservationStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -32,4 +35,17 @@ public interface ReservationRepository extends JpaRepository<Reservation,Integer
     @Query("SELECT res from Reservation res " +
             "WHERE res.user.id = :userId")
     List<Reservation> findAllByUserId(Integer userId);
+
+    @Modifying
+    @Query("""
+        UPDATE Reservation r
+        SET r.status = EXPIRED
+        WHERE r.status IN (PENDING) AND
+        r.schedule.id IN
+        (
+            SELECT s.id from Schedule s
+            WHERE s.endTime < :currentDateTime
+        )""")
+    int expireOldReservations(@Param("currentDateTime")LocalDateTime today);
+
 }
